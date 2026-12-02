@@ -1,0 +1,89 @@
+@import '@fontsource/big-shoulders-stencil-display/latin-800';
+@import '@fontsource/big-shoulders-display/latin-600';
+@import '@fontsource/big-shoulders-display/latin-800';
+@import '@fontsource/ibm-plex-sans/latin-400';
+@import '@fontsource/ibm-plex-sans/latin-500';
+@import '@fontsource/ibm-plex-sans/latin-600';
+@import '@fontsource/ibm-plex-mono/latin-400';
+@import '@fontsource/ibm-plex-mono/latin-500';
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-carbon text-hueso font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+    font-feature-settings: 'tnum' 0;
+  }
+  ::selection { background: var(--senal); color: var(--carbon); }
+  * { scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--linea-fuerte); border: 3px solid var(--carbon); border-radius: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  :focus-visible { outline: 2px solid var(--senal); outline-offset: 2px; }
+  input, select, textarea { caret-color: var(--senal); }
+  a { text-underline-offset: 3px; }
+  .tabular, table { font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .panel { @apply bg-carbon-2 border border-linea rounded; }
+  .titulo-pagina { @apply font-titulo font-extrabold uppercase text-hueso; font-size: 2.75rem; line-height: 0.95; letter-spacing: 0.01em; }
+  .titulo-seccion { @apply font-titulo font-semibold uppercase text-hueso; font-size: 1.35rem; letter-spacing: 0.03em; line-height: 1.1; }
+  .codigo { @apply font-mono text-[0.78rem] text-hueso-2; letter-spacing: 0.02em; }
+
+  .boton { @apply inline-flex items-center justify-center gap-2 rounded px-3.5 h-9 text-sm font-medium border transition-colors select-none; transition-duration: var(--dur); }
+  .boton:disabled { @apply opacity-40 cursor-not-allowed; }
+  .boton-primario { @apply boton bg-senal text-carbon border-senal hover:bg-senal-2 hover:border-senal-2; }
+  .boton-secundario { @apply boton bg-transparent text-hueso border-linea hover:border-oliva-claro hover:bg-carbon-3; }
+  .boton-fantasma { @apply boton bg-transparent text-hueso-2 border-transparent hover:text-hueso hover:bg-carbon-3; }
+
+  .campo { @apply w-full h-10 rounded bg-carbon border border-linea px-3 text-[0.95rem] text-hueso placeholder:text-hueso-2/60 transition-colors; transition-duration: var(--dur); }
+  .campo:hover { @apply border-oliva-claro/60; }
+  .campo:focus { @apply outline-none border-senal; box-shadow: 0 0 0 3px rgb(255 91 31 / 0.18); }
+  .campo-error { @apply border-peligro; }
+  select.campo { appearance: none; padding-right: 2.25rem; background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9b4a3' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+  select.campo option { background: var(--carbon-2); color: var(--hueso); }
+  .etiqueta { @apply block text-[0.8rem] font-medium text-hueso-2 mb-1.5; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-sm px-1.5 py-0.5 font-mono text-[0.7rem] uppercase tracking-wide border; }
+}
+
+/* Retícula topográfica de fondo: curvas de nivel muy tenues. */
+.reticula {
+  background-image:
+    linear-gradient(to right, rgb(233 228 212 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(233 228 212 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* Emblema: el contorno se dibuja como una plantilla de pintura (un solo momento de movimiento). */
+.emblema-trazo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazo 1000ms var(--ease-salida) forwards; }
+.emblema-texto { opacity: 0; animation: aparecer 420ms 720ms var(--ease-salida) forwards; }
+@keyframes trazo { to { stroke-dashoffset: 0; } }
+@keyframes aparecer { to { opacity: 1; } }
+
+/* Una pieza del kit encaja en su hueco al entregarse (CU-10). */
+.encaja { animation: encaja 420ms var(--ease-salida); }
+@keyframes encaja { from { transform: translateY(-14px) scale(1.08); opacity: 0.2; } to { transform: none; opacity: 1; } }
+
+/* Punto de acceso del plano. */
+.pulso { animation: pulso 2.4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pulso { 0% { opacity: 0.9; transform: scale(1); } 70% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; } }
+
+/* Plano: el edificio se eleva al pasar por encima o al elegirlo. */
+.edificio { transition: transform var(--dur) var(--ease-salida), opacity var(--dur); }
+.edificio.cursor-pointer:hover, .edificio.cursor-pointer:focus-visible, .edificio.elegido { transform: translateY(-5px); }
+.edificio:focus-visible { outline: none; }
+.edificio.cursor-pointer:hover .tejado { fill: rgb(var(--c-senal) / 0.16); }

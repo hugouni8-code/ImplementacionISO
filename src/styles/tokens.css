@@ -1,0 +1,51 @@
+/*
+ * Tokens del sistema de diseño (docs/design-dna.md). Mundo: sala de operaciones de una base.
+ * Carbón para el fondo, oliva para las estructuras, hueso para el texto y el papel,
+ * naranja de señal solo para acciones, selección y alertas.
+ * --x: color listo para usar · --c-x: canales RGB para Tailwind (opacidades).
+ */
+:root {
+  --carbon: #0f1210;
+  --c-carbon: 15 18 16;
+  --carbon-2: #161a16;
+  --c-carbon-2: 22 26 22;
+  --carbon-3: #1e231e;
+  --c-carbon-3: 30 35 30;
+  --linea: #2c332b;
+  --c-linea: 44 51 43;
+  --linea-fuerte: #3d463b;
+  --c-linea-fuerte: 61 70 59;
+  --oliva: #4b5320;
+  --c-oliva: 75 83 32;
+  --oliva-claro: #8a9466;
+  --c-oliva-claro: 138 148 102;
+  --hueso: #e9e4d4;
+  --c-hueso: 233 228 212;
+  --hueso-2: #b9b4a3;
+  --c-hueso-2: 185 180 163;
+  --tinta: #1b1d18;
+  --c-tinta: 27 29 24;
+  --tinta-suave: #4a4c42;
+  --c-tinta-suave: 74 76 66;
+  --senal: #ff5b1f;
+  --c-senal: 255 91 31;
+  --senal-2: #ff8a5c;
+  --c-senal-2: 255 138 92;
+  --ok: #8fbf7f;
+  --c-ok: 143 191 127;
+  --aviso: #e0b341;
+  --c-aviso: 224 179 65;
+  --alerta: #f08a3c;
+  --c-alerta: 240 138 60;
+  --peligro: #f0614f;
+  --c-peligro: 240 97 79;
+  --papel: #efe9d8;
+  --c-papel: 239 233 216;
+  --papel-2: #e3dcc6;
+  --c-papel-2: 227 220 198;
+
+  --radio: 2px;
+  --dur: 180ms;
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --sombra-panel: 0 18px 40px -24px rgb(0 0 0 / 0.75), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+}
